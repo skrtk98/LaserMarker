@@ -21,7 +21,8 @@ namespace LaserMarker
 
         public SettingsForm(Settings settings)
         {
-            this.settings = settings;
+            // キャンセル時に変更を破棄できるよう、複製を編集する
+            this.settings = settings.Clone();
             InitializeComponent();
         }
 
@@ -126,6 +127,7 @@ namespace LaserMarker
             numAlpha.Value = settings.MarkerAlpha;
             trkAlpha.Value = settings.MarkerAlpha;
             chkFadePerStroke.Checked = settings.FadePerStroke;
+            chkPassThroughMouseScroll.Checked = settings.PassThroughMouseScroll;
             numFadeDelay.Value = settings.FadeDelayMs;
             numFadeDuration.Value = settings.FadeDurationMs;
         }
@@ -193,6 +195,11 @@ namespace LaserMarker
         private void chkFadePerStroke_CheckedChanged(object sender, EventArgs e)
         {
             settings.FadePerStroke = chkFadePerStroke.Checked;
+        }
+
+        private void chkPassThroughMouseScroll_CheckedChanged(object sender, EventArgs e)
+        {
+            settings.PassThroughMouseScroll = chkPassThroughMouseScroll.Checked;
         }
 
         private void numFadeDelay_ValueChanged(object sender, EventArgs e)

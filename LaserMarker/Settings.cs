@@ -62,6 +62,8 @@ namespace LaserMarker
             RightMarkerColorHex = ColorTranslator.ToHtml(color);
         }
 
+        public Settings Clone() => (Settings)MemberwiseClone();
+
         public static Settings Load()
         {
             try

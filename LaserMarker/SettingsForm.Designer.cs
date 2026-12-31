@@ -48,6 +48,7 @@
             grpHotkey = new GroupBox();
             grpMarker = new GroupBox();
             chkFadePerStroke = new CheckBox();
+            chkPassThroughMouseScroll = new CheckBox();
             splitContainer3 = new SplitContainer();
             lblLeftPreview = new Label();
             btnRightColor = new Button();
@@ -243,6 +244,7 @@
             numSize.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             numSize.Increment = new decimal(new int[] { 5, 0, 0, 0 });
             numSize.Location = new Point(189, 3);
+            numSize.Maximum = new decimal(new int[] { 50, 0, 0, 0 });
             numSize.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             numSize.Name = "numSize";
             numSize.Size = new Size(80, 23);
@@ -279,6 +281,7 @@
             // grpMarker
             // 
             grpMarker.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grpMarker.Controls.Add(chkPassThroughMouseScroll);
             grpMarker.Controls.Add(chkFadePerStroke);
             grpMarker.Controls.Add(splitContainer3);
             grpMarker.Controls.Add(splitContainer2);
@@ -301,6 +304,18 @@
             chkFadePerStroke.Text = "ストロークごとにフェードする";
             chkFadePerStroke.UseVisualStyleBackColor = true;
             chkFadePerStroke.CheckedChanged += chkFadePerStroke_CheckedChanged;
+            // 
+            // chkPassThroughMouseScroll
+            // 
+            chkPassThroughMouseScroll.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            chkPassThroughMouseScroll.AutoSize = true;
+            chkPassThroughMouseScroll.Location = new Point(9, 274);
+            chkPassThroughMouseScroll.Name = "chkPassThroughMouseScroll";
+            chkPassThroughMouseScroll.Size = new Size(215, 19);
+            chkPassThroughMouseScroll.TabIndex = 16;
+            chkPassThroughMouseScroll.Text = "スクロールを背後のウィンドウに透過する";
+            chkPassThroughMouseScroll.UseVisualStyleBackColor = true;
+            chkPassThroughMouseScroll.CheckedChanged += chkPassThroughMouseScroll_CheckedChanged;
             // 
             // splitContainer3
             // 
@@ -481,5 +496,6 @@
         private Panel pnlRightPreview;
         private Button btnRightColor;
         private CheckBox chkFadePerStroke;
+        private CheckBox chkPassThroughMouseScroll;
     }
 }

@@ -68,7 +68,18 @@ namespace LaserMarker
             windowSize = Math.Max(diameter + 4, 8);
             Size = new Size(windowSize, windowSize);
             SetClickThrough(false);
+            ApplyColorKey();
             Invalidate();
+        }
+
+        /// <summary>
+        /// 背景色を透過色に設定する。背景色はマーカー色に連動するため、色の変更時にも呼ぶ。
+        /// </summary>
+        private void ApplyColorKey()
+        {
+            if (!IsHandleCreated) return;
+            uint colorKey = ((uint)BackColor.R) | (((uint)BackColor.G) << 8) | (((uint)BackColor.B) << 16);
+            SetLayeredWindowAttributes(Handle, colorKey, 0, LWA_COLORKEY);
         }
 
         public void SetClickThrough(bool enable)
@@ -109,8 +120,7 @@ namespace LaserMarker
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            uint colorKey = ((uint)BackColor.R) | (((uint)BackColor.G) << 8) | (((uint)BackColor.B) << 16);
-            SetLayeredWindowAttributes(Handle, colorKey, 0, LWA_COLORKEY);
+            ApplyColorKey();
             SetWindowPos(Handle, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOMOVE);
         }
 
