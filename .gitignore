@@ -1,0 +1,15 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+[Bb]in/
+[Oo]bj/
+*.binlog
+
+# Signing keys / certificates (never commit)
+*.pfx
+*.p12
+*.snk
+*.key
